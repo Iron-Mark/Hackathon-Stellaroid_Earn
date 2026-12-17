@@ -32,7 +32,7 @@
     "framer-motion": "^13.5.1",
     "lucide-react": "^1.93.0",
     "mcp-handler": "^2.6.0",
-    "next": "16.5.1",
+    "next": "16.5.3",
     "qrcode": "^1.5.4",
     "react": "^19.3.1",
     "react-dom": "^19.3.1",
@@ -51,13 +51,13 @@
     "@types/react": "^19.3.4",
     "@types/react-dom": "^19.2.5",
     "eslint": "^9.39.5",
-    "eslint-config-next": "16.5.1",
+    "eslint-config-next": "16.5.3",
     "fast-glob": "file:tools/next-lint-glob",
     "sharp": "^0.35.6",
     "typescript": "^6.0.3"
   },
   "overrides": {
-    "@next/eslint-plugin-next@16.5.1": {
+    "@next/eslint-plugin-next@16.5.3": {
       "fast-glob": "$fast-glob"
     },
     "axios": "^1.18.1",
