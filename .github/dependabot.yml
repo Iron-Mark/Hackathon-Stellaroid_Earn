@@ -14,9 +14,7 @@ updates:
       interval: "weekly"
       day: "monday"
     target-branch: "main"
-    # This repository is parked. Suppress routine version-update PRs while
-    # leaving Dependabot security updates available through repository settings.
-    open-pull-requests-limit: 0
+    open-pull-requests-limit: 1
     labels:
       - "dependencies"
     # Version-scoped holds. Each names the narrowest blocked range that actually
@@ -64,7 +62,7 @@ updates:
       interval: "weekly"
       day: "monday"
     target-branch: "main"
-    open-pull-requests-limit: 0
+    open-pull-requests-limit: 1
     labels:
       - "dependencies"
     groups:
@@ -79,10 +77,30 @@ updates:
       interval: "weekly"
       day: "monday"
     target-branch: "main"
-    open-pull-requests-limit: 0
+    open-pull-requests-limit: 1
     labels:
       - "dependencies"
     groups:
       actions-all:
         patterns:
           - "*"
+
+  - package-ecosystem: npm
+    directory: "/frontend/tools/next-lint-glob"
+    target-branch: main
+    schedule:
+      interval: weekly
+    open-pull-requests-limit: 1
+    ignore:
+      - dependency-name: "*"
+        update-types: ["version-update:semver-major"]
+
+  - package-ecosystem: npm
+    directory: "/scripts/templates/v0-archive-showcase"
+    target-branch: main
+    schedule:
+      interval: weekly
+    open-pull-requests-limit: 1
+    ignore:
+      - dependency-name: "*"
+        update-types: ["version-update:semver-major"]
