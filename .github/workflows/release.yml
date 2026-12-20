@@ -13,7 +13,7 @@ jobs:
       id-token: write
       contents: write
       attestations: write
-    uses: stellar-expert/soroban-build-workflow/.github/workflows/release.yml@88068ec50cba931a96436869727ed08edeb76ade
+    uses: stellar-expert/soroban-build-workflow/.github/workflows/release.yml@6b16426dd3a61715ddddf83a2df322a6371fe071
     with:
       release_name: ${{ github.ref_name }}
       release_description: 'Stellaroid Earn — on-chain credential registry for Stellar PH Bootcamp'
