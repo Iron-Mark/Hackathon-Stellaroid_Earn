@@ -1,6 +1,7 @@
 import type { Metadata, Viewport } from "next";
+import Script from "next/script";
 import { Exo_2, Orbitron } from "next/font/google";
-import { cookies } from "next/headers";
+import { cookies, headers } from "next/headers";
 import { Analytics } from "@vercel/analytics/next";
 import { DeferredToastProvider } from "@/components/layout/deferred-toast-provider";
 import { ErrorReporter } from "@/components/telemetry/error-reporter";
@@ -167,6 +168,7 @@ const webSiteJsonLd = {
 
 export default async function RootLayout({ children }: { children: React.ReactNode }) {
   const cookieStore = await cookies();
+  const nonce = (await headers()).get("x-nonce") ?? undefined;
   const localeCookie = cookieStore.get("stellaroid:locale")?.value;
   const htmlLangByLocale: Record<string, string> = {
     tl: "tl",
@@ -188,6 +190,16 @@ export default async function RootLayout({ children }: { children: React.ReactNo
         <MotionProvider>{children}</MotionProvider>
         <ScrollToTop />
         {ENABLE_VERCEL_ANALYTICS ? <Analytics /> : null}
+        {process.env.VERCEL_ENV === "production" ? (
+          <Script
+            defer
+            src="https://analytics.marksiazon.dev/script.js"
+            data-website-id="e730e888-da28-4947-b354-e0cacce17b1d"
+            data-domains="stellaroid.tech,www.stellaroid.tech"
+            strategy="afterInteractive"
+            nonce={nonce}
+          />
+        ) : null}
         <DeferredToastProvider />
         <ServiceWorkerRegistration />
         <ErrorReporter />
