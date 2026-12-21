@@ -99,12 +99,14 @@ in the existing Frontend CI workflow; no extra workflow is required.
 
 ### Ecosystem version holds
 
-Two frontend dependencies are deliberately held back because the surrounding ecosystem cannot support them yet. Both holds are encoded as version-scoped `ignore` entries on the `/frontend` npm entry in [`.github/dependabot.yml`](.github/dependabot.yml), so Dependabot stops re-proposing them. Without the holds the grouped PR fails CI, which is what happened in #108 (majors) and #119 (minor/patch).
+Four dependencies are deliberately held back because the surrounding ecosystem, CI toolchain, or parked wallet integration cannot safely take them yet. Each hold is encoded as a version-scoped `ignore` entry in [`.github/dependabot.yml`](.github/dependabot.yml), so Dependabot stops re-proposing them. Without the holds the grouped PR fails CI, which is what happened in #108 (majors), #119 (minor/patch), #258 (`soroban-sdk` 30.0.0), and #261 (`@lobstrco/signer-extension-api` 3.0.0).
 
 | Package | Held at | Blocked version | Blocker |
 | --- | --- | --- | --- |
 | `typescript` | `^6.0.3` | `7.x` | `typescript-eslint` 8.65.0, bundled by `eslint-config-next` 16, does not support the TS 7.0 native compiler |
 | `eslint` | `^9.39.5` | `10.x` | `eslint-plugin-react` 7.37.5, bundled by `eslint-config-next` 16, still calls the removed `context.getFilename()` |
+| `@lobstrco/signer-extension-api` | `2.0.0` | `>= 3.0.0` | v3 breaks the extension bridge protocol (origin-scoped connection refs replacing pairing keys, `Error` rejections, new `exports` map); repo is parked and real extension prompts are not verified in CI |
+| `soroban-sdk` | `27.x` | `>= 28.0.0` | Repo is parked and deployed WASM reproduces from tag `v3.0.0`; `contract-ci.yml` uses `cargo build --target wasm32v1-none --release --locked` instead of `stellar-cli` v30.0.0+ |
 
 The `@modelcontextprotocol/sdk` hold added 2026-07-29 is gone. `mcp-handler` 2.x peers on `@modelcontextprotocol/server` ^2 instead of an exact SDK 1.26.0 pin, so that ignore was removed when the npm-major migration landed.
 
@@ -144,18 +146,20 @@ The `typescript` and `eslint` holds self-expire, because they name a single majo
 
 ### Known tradeoff: security updates are also suppressed
 
-A `versions:` ignore suppresses **all** Dependabot updates matching that range, including security updates — and automated security fixes are enabled on this repo. A CVE fixed only in `typescript` 7.x or `eslint` 10.x would therefore not raise a PR. This is an accepted tradeoff, recorded here and in `.github/dependabot.yml` rather than left silent. Check advisories for both manually during the monthly review while the holds stand.
+A `versions:` ignore suppresses **all** Dependabot updates matching that range, including security updates. Automated security fixes are enabled on this repo, so a CVE fixed only in a held range (`typescript` 7.x, `eslint` 10.x, `@lobstrco/signer-extension-api` >= 3.0.0, or `soroban-sdk` >= 28.0.0) would not raise a PR automatically. This is an accepted tradeoff while the project is parked, recorded here and in `.github/dependabot.yml` rather than left silent. Check advisories for each manually during the monthly review while the holds stand.
 
-Both remaining holds are `devDependencies`.
+`typescript` and `eslint` are `devDependencies`. `@lobstrco/signer-extension-api` and `soroban-sdk` are runtime dependencies held to prevent breaking protocol/build regressions in this parked repository (checked on 2026-12-20: zero active advisories affect the pinned versions).
 
-### Revisit (noted 2026-07-29, MCP hold dropped 2026-08-26)
+### Revisit (noted 2026-07-29, MCP hold dropped 2026-08-26, parked holds added 2026-12-20)
 
 Re-test and remove the corresponding `ignore` entry when the upstream unblocks:
 
 - `typescript-eslint` ships TypeScript 7 support (watch its `SUPPORTED_TYPESCRIPT_VERSIONS` range).
 - `eslint-plugin-react` ships an ESLint 10 compatible release that drops `context.getFilename()`.
+- `@lobstrco/signer-extension-api` v3+ is adapted in `frontend/src/lib/wallet/extension-adapters.ts` and manually verified against the real LOBSTR extension.
+- `.github/workflows/contract-ci.yml` is migrated to `stellar contract build` using `stellar-cli` v30+ (and contract verification expectations are reviewed).
 
-Verify with `npm run lint` and `npm run build` in `frontend/` before dropping a hold.
+Verify with `npm run lint` and `npm run build` in `frontend/` before dropping a frontend hold, and `cargo test` plus Contract CI before dropping the `soroban-sdk` hold.
 
 ## Monthly Product Review
 
