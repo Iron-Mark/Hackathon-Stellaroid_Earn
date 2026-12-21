@@ -22,7 +22,7 @@ function buildContentSecurityPolicy(nonce: string, pathname: string) {
 
   return [
     "default-src 'self'",
-    `script-src 'self' 'nonce-${nonce}'${isDev ? " 'unsafe-eval'" : ""} https://va.vercel-scripts.com${isVercelPreview ? " https://vercel.live" : ""}`,
+    `script-src 'self' 'nonce-${nonce}'${isDev ? " 'unsafe-eval'" : ""} https://va.vercel-scripts.com${isVercelPreview ? " https://vercel.live" : ""} https://analytics.marksiazon.dev`,
     // 'unsafe-inline' here is a deliberate, reviewed tradeoff for Tailwind v4 /
     // Next inline styles. It does NOT extend to scripts: script-src stays
     // locked to a per-request nonce + 'self'. Do not relax script-src "to match".
@@ -37,7 +37,7 @@ function buildContentSecurityPolicy(nonce: string, pathname: string) {
     // @stellar/stellar-sdk for chain data and sign-client only for the relay
     // websocket + its verify attestation — no web3modal API, no EVM RPC, and
     // no iframe (frame-src stays 'none'; the verify iframe degrades silently).
-    `connect-src 'self' https://*.stellar.org wss://relay.walletconnect.org https://relay.walletconnect.org https://verify.walletconnect.org${isVercelPreview ? " https://vercel.live https://*.vercel.live" : ""}`,
+    `connect-src 'self' https://*.stellar.org wss://relay.walletconnect.org https://relay.walletconnect.org https://verify.walletconnect.org${isVercelPreview ? " https://vercel.live https://*.vercel.live" : ""} https://analytics.marksiazon.dev`,
     "frame-src 'none'",
     "object-src 'none'",
     "base-uri 'self'",
