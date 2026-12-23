@@ -60,7 +60,7 @@
     "@next/eslint-plugin-next@16.5.3": {
       "fast-glob": "$fast-glob"
     },
-    "axios": "^1.18.1",
+    "axios": "^1.21.0",
     "es-toolkit": "^1.53.1",
     "postcss": "8.5.23",
     "protobufjs": "^7.6.3",
