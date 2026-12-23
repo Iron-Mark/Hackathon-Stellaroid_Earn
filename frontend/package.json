@@ -61,6 +61,7 @@
       "fast-glob": "$fast-glob"
     },
     "axios": "^1.18.1",
+    "es-toolkit": "^1.53.1",
     "postcss": "8.5.23",
     "protobufjs": "^7.6.3",
     "sharp": "$sharp",
