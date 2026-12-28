@@ -4,11 +4,13 @@ State of this repository refreshed on **2026-10-17**, with the August closeout p
 
 **The project is finished and parked.** Do not restart build work here. Read this file before proposing changes.
 
+Current Windows checkout (2026-12-27): `K:\Hackathon-Codes\Hackathon-Stellaroid_Earn`.
+
 ---
 
 ## Maintenance check (2026-10-17)
 
-The canonical Windows repository is `C:\Codes Local\Hackathons (Workspace)\Hackathon-Stellaroid_Earn`. The project remains parked and the submitted cycle remains closed.
+The checkout was still on C: during this maintenance pass. The project remains parked and the submitted cycle remains closed.
 
 - At the start of this maintenance pass, `main` matched `origin/main` at `c1c7476`; `staging` and `august-monthly-builder` each differed from `main` in two files. These are pre-publication observations; verify current branch parity from the remote refs after publishing and synchronizing the checkpoint.
 - Local checks passed: 120 frontend unit tests, 15 contract tests, five QA-tooling tests, ESLint, TypeScript, and all 45 Playwright end-to-end tests (zero failures or retries). After the advisory fix below, the build, ESLint, TypeScript, all 120 frontend unit tests, seven lint-adapter tests, and all 45 browser tests passed again.
